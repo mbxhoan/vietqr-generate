@@ -184,6 +184,8 @@
     .pay-table input:focus, .pay-table select:focus { outline: none; border-color: var(--brand); }
     .pay-table .num { text-align: right; }
     .pay-table .num input { text-align: right; }
+    .pay-table .amount-col { width: 190px; min-width: 190px; }
+    .pay-table .amount-input { font-size: 15px; font-weight: 700; color: var(--ink); }
     
     /* Select & Badges styling */
     select.status-select {
@@ -341,6 +343,8 @@
       .responsive-table td::before { content: attr(data-label); font-weight: 600; color: var(--muted); text-align: left; margin-right: 12px; }
       .responsive-table td input, .responsive-table td select { width: 60% !important; max-width: 250px; font-size: 13px; height: 36px; min-height: 36px; padding: 6px 8px; }
       .responsive-table td.num input { text-align: right; }
+      .responsive-table td.amount-col { width: 100%; min-width: 0; }
+      .responsive-table td.amount-col input { font-size: 15px; }
       .responsive-table td .tiny { margin-top: 2px; }
       
       /* Stack layout on mobile for recipient card */
@@ -482,7 +486,7 @@
                 <tr>
                   <th style="width:40px">#</th>
                   <th style="width:320px">Thông tin nhận</th>
-                  <th style="width:140px">Số tiền</th>
+                  <th class="amount-col">Số tiền</th>
                   <th>Nội dung CK</th>
                   <th style="width:130px">Nhóm</th>
                   <th style="width:120px">Thanh toán</th>
@@ -569,7 +573,7 @@
                 <th style="width:44px">#</th>
                 <th>Người nhận</th>
                 <th>Tài khoản / Ngân hàng</th>
-                <th>Số tiền</th>
+                <th class="amount-col">Số tiền</th>
                 <th>Nội dung chuyển khoản</th>
  <script>
 const LS_WORKSPACE = 'vietqr_active_workspace';
@@ -1031,7 +1035,7 @@ function renderRows(){
           <div class="tiny" style="padding-left: 82px; margin-top: 2px;">${escapeHtml(r.bankInput || '')}</div>
         </div>
       </td>
-      <td data-label="Số tiền" class="num"><input class="num" data-i="${i}" data-k="amount" value="${Number(r.amount||0)}" placeholder="VD 5368000"></td>
+      <td data-label="Số tiền" class="num amount-col"><input class="num amount-input" data-i="${i}" data-k="amount" value="${Number(r.amount||0)}" placeholder="VD 5368000"></td>
       <td data-label="Nội dung CK">
         <input data-i="${i}" data-k="addInfo" value="${escapeHtml(r.addInfo)}" placeholder="Nội dung chuyển khoản">
         <div class="tiny">QR dùng: <span class="mono">${escapeHtml(safeText(r.addInfo,50))}</span></div>
@@ -1424,7 +1428,7 @@ function renderHistoryRows() {
         <span class="mono">${escapeHtml(o.accountNo)}</span>
         <div class="tiny">${escapeHtml(bankLabel(bank) || o.bankInput)}</div>
       </td>
-      <td data-label="Số tiền" class="num"><b>${formatVnd(o.amount)}</b></td>
+      <td data-label="Số tiền" class="num amount-col"><b class="amount-input">${formatVnd(o.amount)}</b></td>
       <td data-label="Nội dung CK"><span class="mono" style="font-size:12px;">${escapeHtml(o.addInfo)}</span></td>
       <td data-label="Trạng thái">
         <select class="status-select status-${o.paymentStatus || 'new'}" onchange="changeHistoryOrderStatus('${o.id}', this)">
