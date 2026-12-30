@@ -1,3 +1,4 @@
 #!/bin/bash
-DIR="$(cd "$(dirname "$0")" && pwd)"
-open "$DIR/index.html"
+cd "$(dirname "$0")" || exit 1
+(sleep 1 && open http://localhost:8080) &
+python3 -m http.server 8080 --bind 127.0.0.1
