@@ -1,57 +1,69 @@
 # VietQR Salary Batch
 
-Mini app static để tạo nhiều mã VietQR chi lương/thưởng trong một batch.
+Web app (PWA) tạo nhiều mã VietQR chuyển lương, thưởng trong một đợt. Chỉ tạo QR cho dòng hợp lệ và tài khoản đã được kiểm tra.
 
-## Chạy nhanh
+## Cách dùng
 
-1. Giải nén file zip.
-2. Mở `index.html` bằng Chrome/Edge/Safari.
-3. Paste nội dung lương hoặc import file Excel theo template.
-4. Kiểm tra từng dòng: tên, số tài khoản, ngân hàng, số tiền, nội dung.
-5. Bấm **Tạo QR**.
-6. Mở app ngân hàng, quét từng QR, kiểm tra lại thông tin rồi xác nhận chuyển khoản.
+1. **Nhập**: dán danh sách, chọn file Excel/CSV, hoặc thêm từng dòng.
+2. **Kiểm tra**: sửa các dòng báo đỏ, bấm **Xác minh tài khoản**.
+3. **Thanh toán**: quét từng QR bằng app ngân hàng, đánh dấu **Đã trả**.
+4. **Lịch sử**: tìm, lọc, gom nhóm, xuất CSV.
 
-## Lưu ý quan trọng
+App không tự chuyển tiền. Luôn đối chiếu tên người nhận, số tiền và nội dung trên app ngân hàng trước khi xác nhận.
 
-- App không tự chuyển tiền và không kết nối tài khoản ngân hàng của bạn.
-- App dùng VietQR Quick Link dạng:
-  `https://img.vietqr.io/image/<BANK_ID>-<ACCOUNT_NO>-<TEMPLATE>.png?amount=<AMOUNT>&addInfo=<DESCRIPTION>&accountName=<ACCOUNT_NAME>`
-- Cần internet để tải danh sách ngân hàng mới nhất từ `https://api.vietqr.io/v2/banks` và hiển thị ảnh QR từ `img.vietqr.io`.
-- Nếu không tải được danh sách bank, app có fallback cho các ngân hàng phổ biến như Sacombank, Techcombank, MBBank, Vietcombank, BIDV, ACB...
-- Luôn kiểm tra lại người thụ hưởng, số tiền, số tài khoản, ngân hàng và nội dung trên app ngân hàng trước khi xác nhận.
+## Khi nào một dòng được tạo QR
 
-## Excel template
+| Trạng thái | Tạo QR |
+|---|---|
+| Thiếu hoặc sai tên, số TK, ngân hàng, số tiền, nội dung | Không |
+| Chưa xác minh | Không |
+| Ngân hàng báo số tài khoản không tồn tại | Không, không có cách mở thủ công |
+| Đã xác minh, tên khớp | Có |
+| Đã xác minh, tên khác tên bạn nhập | Sau khi bạn xác nhận |
+| Không tra được (offline, hết lượt, API lỗi) | Sau khi bạn xác nhận đã tự đối chiếu; QR gắn nhãn "Chưa xác minh" |
 
-Dùng file:
+Sửa số tài khoản hoặc ngân hàng sẽ hủy kết quả xác minh và xác nhận cũ. Kết quả xác minh được nhớ 30 ngày để đỡ tốn lượt.
 
-`templates/vietqr_salary_batch_template.xlsx`
+## Cấu hình xác minh tài khoản (Vercel)
 
-Header chính:
+Việc tra cứu dùng [Casso Open Platform](https://open.casso.vn) qua `api/lookup.js`. Đăng ký key, rồi đặt trong Vercel → Project → Settings → Environment Variables:
 
-- Name
-- Bank
-- Account No
-- Amount
-- Transfer Content
-- Note
+| Biến | Ý nghĩa |
+|---|---|
+| `CASSO_APP_ID` | App ID của Casso |
+| `CASSO_APP_SECRET` | App secret của Casso |
+| `APP_ACCESS_CODE` | Mã do bạn tự đặt (nên dài). Người dùng nhập mã này trong app; không có mã thì không dùng được lượt tra cứu của bạn |
 
-`Amount` có thể nhập dạng:
+Phải dùng key riêng của bạn: key dùng thử công khai của Casso trả dữ liệu giả, app sẽ coi là không xác minh được.
 
-- `5368k` = 5,368,000
-- `4370k` = 4,370,000
-- `10tr` = 10,000,000
-- `10000000` = 10,000,000
+Redeploy sau khi đặt. Chưa cấu hình thì mọi dòng ở trạng thái "Không tra được". Gói miễn phí giới hạn tổng số lượt, xem hạn mức hiện tại trên trang của Casso.
 
-## CSV template
+Khi xác minh, mã ngân hàng và số tài khoản được gửi tới Casso. Tên, số tiền, nội dung không được gửi. Mã QR được tạo ngay trên thiết bị.
 
-Dùng file:
+## Chạy trên máy
 
-`samples/transfer_template.csv`
+```bash
+python3 -m http.server 8080
+```
 
-## Log local
+Mở `http://localhost:8080` (hoặc dùng `run-local-macos.command` / `run-local-windows.bat`). Mở thẳng file `index.html` không còn chạy được. Server tĩnh không có `/api/lookup`; muốn thử xác minh ở máy thì dùng `vercel dev`.
 
-Nút **Lưu log batch** lưu lịch sử trong `localStorage` của trình duyệt hiện tại. Xóa cache/browser profile có thể mất log.
+## Định dạng nhập
 
-## Chỉnh sửa code
+Cột Excel/CSV: `Name`, `Bank`, `Account No`, `Amount`, `Transfer Content`, `Note`. Mẫu ở `templates/` và `samples/`. Trong Excel, để cột số tài khoản dạng **Text** để không mất số 0 ở đầu.
 
-Toàn bộ app nằm trong `index.html`, không cần build, không cần cài Node.js.
+Số tiền: `5368k`, `10tr`, `10tr5`, `9.500.000`, `10000000`.
+
+Văn bản dán: mỗi người một khối, cách nhau bằng dòng trống hoặc `----`; hỗ trợ nhãn `STK:`, `Ngân hàng:`, `Số tiền:`, `Tên:`, `Nội dung:`.
+
+## Phát triển
+
+```bash
+npm test
+```
+
+- `js/core/`: đọc dữ liệu, kiểm tra, tạo payload VietQR (không phụ thuộc DOM). `getRowState` trong `validate.js` là nơi duy nhất quyết định một dòng có được tạo QR.
+- `js/ui/`: giao diện.
+- `vendor/`: `qrcode-generator` 2.0.4 (MIT), `xlsx` 0.18.5 (Apache-2.0). Bản `xlsx` này có lỗ hổng đã công bố khi đọc file cố ý làm hỏng; chỉ nhập file bạn tin cậy.
+- Đổi bất kỳ file nào của app thì tăng `VERSION` trong `sw.js`, nếu không thiết bị đã cài vẫn dùng bản cũ.
+- Dữ liệu nằm trong `localStorage` của trình duyệt; xóa dữ liệu trình duyệt sẽ mất lịch sử.
