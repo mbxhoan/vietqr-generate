@@ -34,12 +34,19 @@ export async function lookup({ bin, accountNumber }, env, fetchImpl = fetch) {
       signal: AbortSignal.timeout(12000),
     });
     let res = await call();
-    if (res.status === 401) {
+    // 403 cũng thử lại với token mới: token cũ không mang quyền vừa được cấp.
+    if (res.status === 401 || res.status === 403) {
       cachedToken = null;
       res = await call();
     }
     if (res.status === 429) return unavailable('quota', 'Đã hết lượt tra cứu Casso');
     const json = await res.json().catch(() => ({}));
+    if (res.status === 403) {
+      const why = JSON.stringify(json).includes('plan_required')
+        ? 'tài khoản Casso chưa có gói tra cứu'
+        : 'app Casso chưa có quyền paykit:lookup:read hoặc chưa có gói tra cứu';
+      return unavailable('forbidden', `Casso từ chối (403): ${why}`);
+    }
     // Key dùng thử của Casso trả dữ liệu mẫu (kể cả tên chủ TK bịa): không được coi là xác minh.
     if (json.isSample) return unavailable('sample', 'Máy chủ đang dùng key Casso thử nghiệm (dữ liệu giả), không xác minh được');
     // Chỉ mã 42 mới là "không tồn tại"; mọi lỗi khác là chưa xác minh được.

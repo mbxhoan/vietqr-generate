@@ -64,7 +64,7 @@ export function render() {
     </aside>
     <article class="card qr-card" data-id="${esc(item.row.id)}">
       <header><strong>${at + 1}/${list.length} · ${esc(item.row.name)}</strong>${badge(item.s.status)}</header>
-      ${item.s.status === 'manual' ? '<p class="note warn">Tài khoản này CHƯA được xác minh. Kiểm tra kỹ tên người nhận trên app ngân hàng.</p>' : ''}
+      ${item.s.unverified ? '<p class="note warn">Tài khoản này CHƯA được xác minh. Kiểm tra kỹ tên người nhận trên app ngân hàng.</p>' : ''}
       <div class="qr ${paid ? 'is-paid' : ''}">${svg(item.payload, `Mã VietQR cho ${item.row.name}`)}${paid ? '<span class="stamp">ĐÃ TRẢ</span>' : ''}</div>
       <p class="big-amount">${formatVnd(item.row.amount)}</p>
       ${details(item, true)}
@@ -93,7 +93,7 @@ function downloadPng(item) {
     for (let x = 0; x < count; x++) if (qr.isDark(y, x)) ctx.fillRect((x + 4) * cell, (y + 4) * cell, cell, cell);
   }
   ctx.textAlign = 'center';
-  const unverified = item.s.status === 'manual' ? ' (chưa xác minh)' : '';
+  const unverified = item.s.unverified ? ' (chưa xác minh)' : '';
   [`${item.row.name}${unverified}`, `${bankText(item.row)} · ${cleanAccount(item.row.accountNo)}`, formatVnd(item.row.amount), safeText(item.row.addInfo, 50)]
     .forEach((text, i) => {
       ctx.font = `${i === 2 ? 'bold 34px' : '24px'} system-ui, sans-serif`;
@@ -109,7 +109,7 @@ function downloadPng(item) {
 export function buildPrint() {
   const list = issued();
   $('#printArea').innerHTML = `<h1>${esc(state.title)}</h1><div class="print-grid">${list.map((x) => `
-    <article><strong>${x.i + 1}. ${esc(x.row.name)}${x.s.status === 'manual' ? ' (CHƯA XÁC MINH)' : ''}${x.row.paymentStatus === 'paid' ? ' (ĐÃ TRẢ)' : ''}</strong>
+    <article><strong>${x.i + 1}. ${esc(x.row.name)}${x.s.unverified ? ' (CHƯA XÁC MINH)' : ''}${x.row.paymentStatus === 'paid' ? ' (ĐÃ TRẢ)' : ''}</strong>
       <div class="qr">${svg(x.payload, x.row.name)}</div>${details(x, false)}</article>`).join('')}</div>`;
 }
 

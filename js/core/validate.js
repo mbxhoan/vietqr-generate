@@ -42,7 +42,7 @@ export function rowIssues(row, banks) {
  */
 export function getRowState(row, banks, check, now = Date.now()) {
   const { errors, warnings, bank } = rowIssues(row, banks);
-  const base = { errors, warnings, bank, canIssue: false, accountName: '', check: null };
+  const base = { errors, warnings, bank, canIssue: false, unverified: false, accountName: '', check: null };
   const messages = Object.values(errors);
   if (messages.length) return { ...base, status: 'invalid', message: messages.join('. ') };
 
@@ -51,7 +51,6 @@ export function getRowState(row, banks, check, now = Date.now()) {
   const result = fresh ? check : null;
   base.check = result;
 
-  if (result?.status === 'checking') return { ...base, status: 'checking', message: 'Đang tra cứu…' };
   if (result?.status === 'not_found') {
     return { ...base, status: 'not_found', message: `${bankName(bank)} báo số tài khoản ${cleanAccount(row.accountNo)} không tồn tại` };
   }
@@ -65,13 +64,13 @@ export function getRowState(row, banks, check, now = Date.now()) {
     }
     return { ...base, accountName, status: 'name_mismatch', message: `Tên chủ TK là "${accountName}", khác tên bạn nhập` };
   }
-  if (row.manualAccepted === accountKey(row)) {
-    return { ...base, status: 'manual', canIssue: true, message: 'Chưa xác minh, bạn đã tự đối chiếu' };
-  }
+  // Chưa tra được (chưa tra, đang tra, API lỗi): không chặn chuyển tiền, chỉ gắn nhãn chưa xác minh.
+  const open = { ...base, canIssue: true, unverified: true };
+  if (result?.status === 'checking') return { ...open, status: 'checking', message: 'Đang tra cứu…' };
   if (result?.status === 'unavailable') {
-    return { ...base, status: 'unavailable', message: result.message || 'Không tra cứu được' };
+    return { ...open, status: 'unavailable', message: result.message || 'Không tra cứu được' };
   }
-  return { ...base, status: 'unchecked', message: 'Chưa xác minh tài khoản' };
+  return { ...open, status: 'unchecked', message: 'Chưa xác minh tài khoản' };
 }
 
 /** Trả về payload VietQR, hoặc null nếu dòng chưa được phép tạo QR. */

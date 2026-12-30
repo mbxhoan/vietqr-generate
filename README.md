@@ -1,6 +1,6 @@
 # VietQR Salary Batch
 
-Web app (PWA) tạo nhiều mã VietQR chuyển lương, thưởng trong một đợt. Chỉ tạo QR cho dòng hợp lệ và tài khoản đã được kiểm tra.
+Web app (PWA) tạo nhiều mã VietQR chuyển lương, thưởng trong một đợt. Tài khoản được tra cứu là không tồn tại thì không có QR.
 
 ## Cách dùng
 
@@ -16,13 +16,12 @@ App không tự chuyển tiền. Luôn đối chiếu tên người nhận, số
 | Trạng thái | Tạo QR |
 |---|---|
 | Thiếu hoặc sai tên, số TK, ngân hàng, số tiền, nội dung | Không |
-| Chưa xác minh | Không |
-| Ngân hàng báo số tài khoản không tồn tại | Không, không có cách mở thủ công |
+| Chưa xác minh, hoặc tra cứu bị lỗi (offline, hết lượt, thiếu quyền, API lỗi) | Có, QR gắn nhãn "Chưa xác minh" để bạn tự kiểm tra |
 | Đã xác minh, tên khớp | Có |
 | Đã xác minh, tên khác tên bạn nhập | Sau khi bạn xác nhận |
-| Không tra được (offline, hết lượt, API lỗi) | Sau khi bạn xác nhận đã tự đối chiếu; QR gắn nhãn "Chưa xác minh" |
+| Ngân hàng báo số tài khoản không tồn tại | Không |
 
-Sửa số tài khoản hoặc ngân hàng sẽ hủy kết quả xác minh và xác nhận cũ. Kết quả xác minh được nhớ 30 ngày để đỡ tốn lượt.
+Sửa số tài khoản hoặc ngân hàng sẽ hủy kết quả xác minh cũ. Kết quả xác minh được nhớ 30 ngày để đỡ tốn lượt.
 
 ## Cấu hình xác minh tài khoản (Vercel)
 

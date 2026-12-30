@@ -13,7 +13,6 @@ export const STATUS = {
   name_accepted: ['ok', 'Đã xác minh TK'],
   verified: ['ok', 'Đã xác minh'],
   unavailable: ['warn', 'Không tra được'],
-  manual: ['warn', 'Tự đối chiếu'],
 };
 
 export const badge = (status) => `<span class="badge ${STATUS[status][0]}">${STATUS[status][1]}</span>`;

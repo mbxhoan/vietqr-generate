@@ -14,6 +14,8 @@ test('phân loại kết quả Casso', async () => {
   for (const [status, json] of [[200, { code: '45' }], [200, { code: '00', data: {} }], [500, {}], [429, {}], [400, {}]]) {
     assert.equal((await run(status, json)).status, 'unavailable');
   }
+  assert.equal((await run(403, { error: 'insufficient_scope' })).reason, 'forbidden');
+  assert.match((await run(403, { error: 'plan_required' })).message, /chưa có gói/);
   for (const code of ['00', '42']) {
     assert.equal((await run(200, { code, isSample: true, data: { accountName: 'TEN GIA' } })).reason, 'sample');
   }

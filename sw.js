@@ -1,5 +1,5 @@
 // Tăng VERSION mỗi khi đổi bất kỳ file nào trong SHELL.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `vietqr-${VERSION}`;
 const SHELL = [
   './', './index.html', './css/app.css', './manifest.webmanifest',

@@ -72,26 +72,26 @@ test('CSV', () => {
 const row = { name: 'Nguyễn Văn A', accountNo: '0123456789', bankBin: '970422', amount: 100000, addInfo: 'Lương' };
 const check = (status, extra = {}) => ({ key: accountKey(row), status, at: Date.now(), ...extra });
 
-test('chỉ tạo QR khi được phép', () => {
+test('lỗi tra cứu không chặn QR, kết quả xấu thì vẫn chặn', () => {
   const state = (r, c) => getRowState(r, banks, c);
-  assert.equal(state(row, null).status, 'unchecked');
-  assert.equal(issueQr(row, banks, null), null);
-  assert.equal(issueQr(row, banks, check('checking')), null);
-  assert.equal(issueQr(row, banks, check('unavailable')), null);
-  assert.ok(issueQr(row, banks, check('found', { accountName: 'NGUYEN VAN A' })));
+  for (const c of [null, check('checking'), check('unavailable')]) {
+    assert.ok(issueQr(row, banks, c));
+    assert.equal(state(row, c).unverified, true);
+  }
+  const found = check('found', { accountName: 'NGUYEN VAN A' });
+  assert.ok(issueQr(row, banks, found));
+  assert.equal(state(row, found).unverified, false);
 
   const wrong = check('found', { accountName: 'TRAN THI B' });
   assert.equal(state(row, wrong).status, 'name_mismatch');
   assert.equal(issueQr(row, banks, wrong), null);
   assert.ok(issueQr({ ...row, nameAccepted: nameAcceptKey(row) }, banks, wrong));
 
-  const accepted = { ...row, manualAccepted: accountKey(row) };
-  assert.ok(issueQr(accepted, banks, check('unavailable')));
-  assert.equal(issueQr(accepted, banks, check('not_found')), null, 'không tồn tại thì không mở thủ công được');
-  assert.equal(issueQr({ ...accepted, accountNo: '0123456780' }, banks, null), null, 'sửa STK thì xác nhận cũ mất hiệu lực');
-  assert.equal(issueQr({ ...row, accountNo: '0123456780' }, banks, check('found', { accountName: 'NGUYEN VAN A' })), null);
-  assert.equal(issueQr(row, banks, check('found', { accountName: 'NGUYEN VAN A', at: 0 })), null, 'kết quả quá hạn');
-  assert.equal(issueQr({ ...row, amount: 0 }, banks, check('found', { accountName: 'NGUYEN VAN A' })), null);
+  assert.equal(issueQr(row, banks, check('not_found')), null);
+  // Kết quả của STK khác hoặc đã quá hạn không được tính là xác minh.
+  assert.equal(state({ ...row, accountNo: '0123456780' }, found).status, 'unchecked');
+  assert.equal(state(row, { ...found, at: 0 }).status, 'unchecked');
+  assert.equal(issueQr({ ...row, amount: 0 }, banks, found), null);
   assert.equal(issueQr({ ...row, bankBin: '' }, banks, null), null);
 });
 

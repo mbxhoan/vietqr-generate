@@ -137,8 +137,7 @@ function rowItem(row, index, s, duplicates) {
     invalid: button('edit', 'Sửa ngay', 'primary'),
     not_found: button('edit', 'Sửa số TK', 'primary') + button('recheck', 'Tra lại'),
     name_mismatch: button('use-name', 'Dùng tên ngân hàng') + button('accept-name', 'Giữ tên đã nhập'),
-    unavailable: button('recheck', 'Tra lại') + button('manual', 'Tôi đã đối chiếu'),
-    manual: button('recheck', 'Tra cứu'),
+    unavailable: button('recheck', 'Tra lại'),
     unchecked: button('recheck', 'Xác minh'),
   }[s.status] || '';
   const notes = [...s.warnings, ...(duplicates ? ['Trùng tài khoản và số tiền với dòng khác'] : [])];
@@ -194,7 +193,6 @@ export function render() {
   const payBtn = $('#btnPay');
   payBtn.disabled = !ready;
   payBtn.textContent = ready ? `Tạo QR (${ready})` : 'Tạo QR';
-  payBtn.classList.toggle('primary', !lookups);
   $('#checkBadge').textContent = attention || '';
 }
 
@@ -264,13 +262,6 @@ export function init() {
         `Tài khoản ${row.accountNo} thuộc về "${accountName}", còn bạn nhập "${row.name}". Chỉ tiếp tục nếu chắc chắn đây đúng là người nhận.`,
         { ok: 'Vẫn tạo QR', danger: true });
       if (ok) patch(row.id, { nameAccepted: nameAcceptKey(row) });
-    },
-    manual: async (el) => {
-      const row = rowOf(el);
-      const ok = await confirmDialog('Tạo QR chưa xác minh',
-        `Chưa kiểm tra được ${bankText(row)} · ${row.accountNo} có tồn tại hay không. Chỉ tiếp tục nếu bạn đã tự đối chiếu số tài khoản và tên "${row.name}".`,
-        { ok: 'Tôi đã đối chiếu', danger: true });
-      if (ok) patch(row.id, { manualAccepted: accountKey(row) });
     },
   });
 }
