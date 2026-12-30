@@ -4,7 +4,7 @@ Web app (PWA) tạo nhiều mã VietQR chuyển lương, thưởng trong một �
 
 ## Cách dùng
 
-1. **Nhập**: dán danh sách, chọn file Excel/CSV, hoặc thêm từng dòng.
+1. **Nhập**: dán danh sách, chọn file Excel/CSV, hoặc **Nhập bằng form** (nhiều dòng cùng lúc; tên để trống được điền từ ngân hàng khi kiểm tra).
 2. **Kiểm tra**: sửa các dòng báo đỏ, bấm **Xác minh tài khoản**.
 3. **Thanh toán**: quét từng QR bằng app ngân hàng, đánh dấu **Đã trả**.
 4. **Lịch sử**: tìm, lọc, gom nhóm, xuất CSV.

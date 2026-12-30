@@ -53,6 +53,7 @@ textarea { resize: vertical; }
 main { max-width: 1280px; margin: 0 auto; padding: 16px; }
 main > section { display: none; min-width: 0; }
 body[data-route="input"] #view-input,
+body[data-route="form"] #view-form,
 body[data-route="check"] #view-check,
 body[data-route="pay"] #view-pay,
 body[data-route="history"] #view-history { display: block; }
@@ -122,6 +123,21 @@ dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; m
 dt { color: var(--muted); align-self: center; }
 dd { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 
+.form-link { margin-top: 8px; }
+.form-group { max-width: 320px; }
+.form-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.form-line .field { margin: 0; align-content: start; }
+.form-line .line-head, .form-line .line-content, .form-line .line-note { grid-column: 1 / -1; }
+.line-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.line-head > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.line-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 13px; }
+.form-line.ok { border-left-color: #22c55e; }
+.form-line.bad { border-left-color: #ef4444; }
+.form-line.warn { border-left-color: #f59e0b; }
+.form-line.bad .line-note { color: var(--bad); font-weight: 600; }
+.form-tools { margin: 12px 0; }
+.form-actions { flex-wrap: wrap; }
+
 .toolbar { display: grid; gap: 8px; margin-bottom: 8px; }
 .group-actions { margin-bottom: 12px; }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
@@ -154,6 +170,8 @@ select.status-unpaid { background: var(--warn-bg); color: var(--warn); }
   .nav { height: calc(56px + env(safe-area-inset-bottom)); }
   .actionbar { bottom: calc(55px + env(safe-area-inset-bottom)); }
   .dialog { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+  .form-actions .btn { flex: 1; }
+  .form-actions .btn.primary { flex-basis: 100%; }
   .toast { bottom: calc(132px + env(safe-area-inset-bottom)); }
 }
 /* Tablet */
@@ -176,6 +194,14 @@ select.status-unpaid { background: var(--warn-bg); color: var(--warn); }
   .row-item { grid-template-columns: 24px minmax(0, 1fr) 150px 130px var(--tap); grid-template-areas: "index main amount meta delete" ". note note note note"; }
   .hist-item { grid-template-columns: minmax(0, 1fr) 140px 130px 170px var(--tap); grid-template-areas: "main amount status group delete"; }
   .hist-item .amount { text-align: right; }
+  .form-line { grid-template-columns: 112px 170px 160px minmax(0, 1fr) 120px minmax(0, 1.2fr) var(--tap); align-items: start; }
+  .form-line .line-content, .form-line .line-head { grid-column: auto; }
+  .line-head { display: contents; }
+  .line-head > div { grid-column: 1; grid-row: 1; padding-top: 32px; color: var(--muted); }
+  .line-head > div .line-title { font-size: 0; }
+  .line-head > div .line-title b { font-size: 13px; }
+  .line-head > .icon-btn { grid-column: 7; grid-row: 1; margin-top: 21px; }
+  .form-line .line-note { grid-column: 2 / -1; }
   .pay { grid-template-columns: 340px minmax(0, 1fr); }
 }
 

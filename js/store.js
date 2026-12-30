@@ -5,6 +5,7 @@ export const KEYS = {
   groups: 'vietqr_groups',
   checks: 'vietqr_verify_cache',
   banks: 'vietqr_banks',
+  draft: 'vietqr_form_draft',
   accessCode: 'vietqr_access_code',
 };
 

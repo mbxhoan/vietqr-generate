@@ -1,11 +1,11 @@
 // Tăng VERSION mỗi khi đổi bất kỳ file nào trong SHELL.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `vietqr-${VERSION}`;
 const SHELL = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
   './js/app.js', './js/state.js', './js/store.js', './js/verify.js', './js/data/banks.js',
   './js/core/amount.js', './js/core/banks.js', './js/core/csv.js', './js/core/parser.js', './js/core/text.js', './js/core/validate.js', './js/core/vietqr.js',
-  './js/ui/batch.js', './js/ui/common.js', './js/ui/dialogs.js', './js/ui/dom.js', './js/ui/editor.js', './js/ui/history.js', './js/ui/qr.js',
+  './js/ui/batch.js', './js/ui/common.js', './js/ui/dialogs.js', './js/ui/dom.js', './js/ui/editor.js', './js/ui/form.js', './js/ui/history.js', './js/ui/qr.js',
   './vendor/qrcode-generator.mjs', './vendor/xlsx.full.min.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable.png',
   './templates/vietqr_salary_batch_template.xlsx',

@@ -2,12 +2,13 @@ import { load, refreshBanks, state, subscribe } from './state.js';
 import { KEYS, onStoreError } from './store.js';
 import * as batch from './ui/batch.js';
 import * as qr from './ui/qr.js';
+import * as form from './ui/form.js';
 import * as history_ from './ui/history.js';
 import { openDialog, toast } from './ui/dialogs.js';
 import { $, esc } from './ui/dom.js';
 import { getAccessCode, setAccessCode } from './verify.js';
 
-const ROUTES = ['input', 'check', 'pay', 'history'];
+const ROUTES = ['input', 'form', 'check', 'pay', 'history'];
 const route = () => {
   const name = location.hash.replace('#/', '');
   return ROUTES.includes(name) ? name : state.rows.length ? 'check' : 'input';
@@ -16,6 +17,7 @@ const route = () => {
 function render() {
   const current = route();
   batch.render(); // luôn chạy để cập nhật số cần xử lý trên menu
+  if (current === 'form') form.render();
   if (current === 'pay') qr.render();
   if (current === 'history') history_.render();
 }
@@ -24,10 +26,11 @@ function navigate() {
   const current = route();
   document.body.dataset.route = current;
   document.querySelectorAll('.nav a').forEach((a) => {
-    if (a.hash === `#/${current}`) a.setAttribute('aria-current', 'page');
+    if (a.hash === `#/${current === 'form' ? 'input' : current}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
   if (current === 'pay') qr.enter();
+  if (current === 'form') form.enter();
   render();
   window.scrollTo(0, 0);
 }
@@ -78,6 +81,7 @@ onStoreError((message) => toast(message, { sticky: true, action: 'Đóng', onAct
 load();
 batch.init();
 qr.init();
+form.init();
 history_.init();
 subscribe(render);
 window.addEventListener('hashchange', navigate);

@@ -36,11 +36,30 @@
     <label class="field"><span>Dán danh sách lương, thưởng</span>
       <textarea id="rawText" spellcheck="false" rows="9" placeholder="Nguyễn Văn A&#10;STK: 0123456789&#10;Vietcombank&#10;5368k&#10;&#10;Trần Thị B&#10;…"></textarea></label>
     <button class="btn primary block" id="btnParse" type="button">Đọc nội dung</button>
+    <button class="btn block form-link" id="btnForm" type="button">Nhập bằng form</button>
     <label class="drop" id="drop"><input id="fileInput" type="file" accept=".xlsx,.xls,.csv" class="sr-only"><strong>Chọn file Excel / CSV</strong><span class="muted">hoặc kéo thả vào đây</span></label>
     <div class="links">
-      <button class="link" id="btnAddRow" type="button">Thêm thủ công</button>
       <a class="link" href="./templates/vietqr_salary_batch_template.xlsx" download>Tải file mẫu</a>
       <button class="link" id="btnSample" type="button">Điền thử</button>
+    </div>
+  </section>
+
+  <section id="view-form" aria-labelledby="h-form">
+    <div class="section-head">
+      <h1 id="h-form">Nhập bằng form</h1>
+      <a class="btn small" href="#/input">‹ Quay lại</a>
+    </div>
+    <label class="field form-group"><span>Nhóm</span><select id="formGroup"></select></label>
+    <ol id="formLines" class="list"></ol>
+    <div class="buttons form-tools">
+      <button class="btn" id="btnFormAdd" type="button">+ Thêm dòng</button>
+      <button class="btn" id="btnFormReset" type="button">Xóa form</button>
+    </div>
+    <p id="formSummary" class="summary" aria-live="polite"></p>
+    <div class="actionbar form-actions">
+      <button class="btn" id="btnFormVerify" type="button">Kiểm tra tài khoản</button>
+      <button class="btn" id="btnFormAppend" type="button">Thêm vào danh sách</button>
+      <button class="btn primary grow" id="btnFormPay" type="button">Tạo QR</button>
     </div>
   </section>
 

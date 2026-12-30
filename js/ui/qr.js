@@ -113,6 +113,11 @@ export function buildPrint() {
       <div class="qr">${svg(x.payload, x.row.name)}</div>${details(x, false)}</article>`).join('')}</div>`;
 }
 
+/** Mở màn Thanh toán đúng người này ở lần hiển thị tới. */
+export function focusRow(id) {
+  currentId = id;
+}
+
 export function enter() {
   commitToHistory();
 }

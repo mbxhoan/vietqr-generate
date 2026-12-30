@@ -100,12 +100,16 @@ export async function askAccessCode(message = 'Mã truy cập (APP_ACCESS_CODE �
   return code;
 }
 
-async function verify(rows) {
+export const isVerifying = () => busy;
+
+/** Hỏi mã truy cập nếu cần rồi tra cứu; `onUpdate` được gọi mỗi khi có kết quả. */
+export async function runVerify(rows, onUpdate = changed) {
   if (busy || !rows.length) return;
   busy = true;
   try {
     if (!getAccessCode() && !(await askAccessCode())) return;
-    const stopped = await verifyRows(rows, changed);
+    onUpdate();
+    const stopped = await verifyRows(rows, onUpdate);
     if (stopped?.reason === 'access_code') {
       setAccessCode('');
       toast('Sai mã truy cập, bấm Xác minh để nhập lại');
@@ -116,6 +120,7 @@ async function verify(rows) {
     }
   } finally {
     busy = false;
+    onUpdate();
     render();
   }
 }
@@ -207,7 +212,7 @@ export function init() {
     }
   });
   $('#btnParse').addEventListener('click', parse);
-  $('#btnAddRow').addEventListener('click', () => editRow());
+  $('#btnForm').addEventListener('click', () => { location.hash = '#/form'; });
   $('#btnSample').addEventListener('click', () => {
     $('#rawText').value = SAMPLE;
     toast('Đã điền mẫu với số tài khoản giả, bấm "Đọc nội dung" để thử');
@@ -222,7 +227,7 @@ export function init() {
   for (const type of ['dragleave', 'drop']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.remove('over'); });
   drop.addEventListener('drop', (e) => importFile(e.dataTransfer.files[0]));
 
-  $('#btnVerify').addEventListener('click', () => verify(pending()));
+  $('#btnVerify').addEventListener('click', () => runVerify(pending()));
   $('#btnPay').addEventListener('click', () => { location.hash = '#/pay'; });
   $('#btnExport').addEventListener('click', exportCsv);
   $('#btnClear').addEventListener('click', () => {
@@ -247,7 +252,7 @@ export function init() {
     recheck: (el) => {
       const row = rowOf(el);
       forgetCheck(row);
-      verify([row]);
+      runVerify([row]);
     },
     'use-name': (el) => {
       const row = rowOf(el);
