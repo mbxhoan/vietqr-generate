@@ -62,7 +62,7 @@ async function request(row) {
 }
 
 // Lỗi ảnh hưởng mọi dòng: dừng cả loạt để khỏi tốn lượt và thời gian.
-const STOP = new Set(['access_code', 'quota', 'not_configured', 'auth', 'offline', 'network']);
+const STOP = new Set(['access_code', 'quota', 'not_configured', 'auth', 'sample', 'offline', 'network']);
 
 /** Tra cứu lần lượt các tài khoản (mỗi cặp ngân hàng + STK một lần). */
 export async function verifyRows(rows, onUpdate) {

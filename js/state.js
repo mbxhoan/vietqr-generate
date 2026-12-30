@@ -92,7 +92,9 @@ export async function refreshBanks() {
     const json = await res.json();
     const list = (json.data || [])
       .filter((b) => String(b.transferSupported ?? b.isTransfer ?? 1) !== '0')
-      .map((b) => ({ bin: String(b.bin), code: b.code, shortName: b.shortName || b.short_name || b.code, name: b.name }));
+      .map((b) => ({ bin: String(b.bin), code: b.code, shortName: b.shortName || b.short_name || b.code, name: b.name }))
+      // Một BIN có thể xuất hiện hai lần (ví dụ 971022): giữ mục đầu.
+      .filter((b, i, all) => all.findIndex((x) => x.bin === b.bin) === i);
     if (json.code !== '00' || !isBankList(list)) return false;
     state.banks = list;
     write(KEYS.banks, list);

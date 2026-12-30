@@ -40,6 +40,8 @@ export async function lookup({ bin, accountNumber }, env, fetchImpl = fetch) {
     }
     if (res.status === 429) return unavailable('quota', 'Đã hết lượt tra cứu Casso');
     const json = await res.json().catch(() => ({}));
+    // Key dùng thử của Casso trả dữ liệu mẫu (kể cả tên chủ TK bịa): không được coi là xác minh.
+    if (json.isSample) return unavailable('sample', 'Máy chủ đang dùng key Casso thử nghiệm (dữ liệu giả), không xác minh được');
     // Chỉ mã 42 mới là "không tồn tại"; mọi lỗi khác là chưa xác minh được.
     if (String(json.code) === '42') return { status: 'not_found' };
     const accountName = String(json.data?.accountName || '').trim();

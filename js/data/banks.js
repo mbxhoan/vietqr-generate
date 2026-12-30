@@ -48,5 +48,6 @@ export default [
   {"bin":"970444","code":"CBB","shortName":"CBBank","name":"Ngân hàng Thương mại trách nhiệm hữu hạn một thành viên Ngoại thương Công nghệ số (Vietcombank Neo Limited)"},
   {"bin":"970457","code":"WVN","shortName":"Woori","name":"Ngân hàng TNHH MTV Woori Việt Nam"},
   {"bin":"970462","code":"KBHN","shortName":"KookminHN","name":"Ngân hàng Kookmin - Chi nhánh Hà Nội"},
-  {"bin":"970463","code":"KBHCM","shortName":"KookminHCM","name":"Ngân hàng Kookmin - Chi nhánh Thành phố Hồ Chí Minh"}
+  {"bin":"970463","code":"KBHCM","shortName":"KookminHCM","name":"Ngân hàng Kookmin - Chi nhánh Thành phố Hồ Chí Minh"},
+  {"bin":"971022","code":"BAOKIM","shortName":"BaoKim","name":"Công ty Cổ phần Thương mại Điện tử Bảo Kim"}
 ];

@@ -14,6 +14,9 @@ test('phân loại kết quả Casso', async () => {
   for (const [status, json] of [[200, { code: '45' }], [200, { code: '00', data: {} }], [500, {}], [429, {}], [400, {}]]) {
     assert.equal((await run(status, json)).status, 'unavailable');
   }
+  for (const code of ['00', '42']) {
+    assert.equal((await run(200, { code, isSample: true, data: { accountName: 'TEN GIA' } })).reason, 'sample');
+  }
   assert.equal((await lookup(body, env, async () => { throw new Error('offline'); })).status, 'unavailable');
   assert.equal((await lookup(body, {}, casso(200, {}))).reason, 'not_configured');
 });

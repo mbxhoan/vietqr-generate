@@ -34,6 +34,8 @@ Việc tra cứu dùng [Casso Open Platform](https://open.casso.vn) qua `api/loo
 | `CASSO_APP_SECRET` | App secret của Casso |
 | `APP_ACCESS_CODE` | Mã do bạn tự đặt (nên dài). Người dùng nhập mã này trong app; không có mã thì không dùng được lượt tra cứu của bạn |
 
+Phải dùng key riêng của bạn: key dùng thử công khai của Casso trả dữ liệu giả, app sẽ coi là không xác minh được.
+
 Redeploy sau khi đặt. Chưa cấu hình thì mọi dòng ở trạng thái "Không tra được". Gói miễn phí giới hạn tổng số lượt, xem hạn mức hiện tại trên trang của Casso.
 
 Khi xác minh, mã ngân hàng và số tài khoản được gửi tới Casso. Tên, số tiền, nội dung không được gửi. Mã QR được tạo ngay trên thiết bị.
